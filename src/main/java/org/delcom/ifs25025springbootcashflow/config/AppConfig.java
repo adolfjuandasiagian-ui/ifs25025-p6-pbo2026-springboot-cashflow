@@ -47,13 +47,15 @@ public class AppConfig {
             IUserRepository userRepository,
             PasswordHasher passwordHasher,
             @Value("${app.root-username}") String rootUsername,
-            @Value("${app.root-password}") String rootPassword) {
+            @Value("${app.root-password}") String rootPassword,
+            @Value("${app.db-schema:}") String schemaName) {
         return new SchemaInitializer(
                 jdbcTemplate,
                 userRepository,
                 passwordHasher,
                 rootUsername,
-                rootPassword);
+                rootPassword,
+                schemaName);
     }
 
     @Bean
