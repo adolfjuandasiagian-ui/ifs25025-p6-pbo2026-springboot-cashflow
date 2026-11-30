@@ -10,7 +10,10 @@ public final class DotEnv {
     }
 
     public static void load() {
-        Path envFile = Path.of(".env");
+        loadFrom(Path.of(".env"));
+    }
+
+    static void loadFrom(Path envFile) {
         if (Files.notExists(envFile)) {
             return;
         }
@@ -20,7 +23,6 @@ public final class DotEnv {
             for (String line : Files.readAllLines(envFile)) {
                 lineNumber++;
                 String entry = line.trim();
-
                 if (entry.isEmpty() || entry.startsWith("#")) {
                     continue;
                 }
@@ -34,11 +36,6 @@ public final class DotEnv {
 
                 String key = entry.substring(0, separator).trim();
                 String value = entry.substring(separator + 1).trim();
-
-                if (key.isEmpty()) {
-                    throw new IllegalArgumentException(
-                            "Nama variabel kosong pada baris " + lineNumber + " di .env");
-                }
 
                 if (value.length() >= 2
                         && ((value.startsWith("\"") && value.endsWith("\""))
