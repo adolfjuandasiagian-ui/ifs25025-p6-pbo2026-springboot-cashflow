@@ -4,6 +4,7 @@ import org.delcom.ifs25025springbootcashflow.domain.exception.DomainException;
 import org.delcom.ifs25025springbootcashflow.framework.auth.AuthSession;
 import org.delcom.ifs25025springbootcashflow.usecase.AuthUseCase;
 
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Anchor;
@@ -29,6 +30,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         this.authSession = authSession;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
 
@@ -44,6 +46,7 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         loginButton.setId("login-submit");
         loginButton.addClickListener(event ->
                 login(usernameField.getValue(), passwordField.getValue()));
+        loginButton.addClickShortcut(Key.ENTER);
 
         Anchor registerLink = new Anchor("register", "Belum punya akun? Daftar");
 

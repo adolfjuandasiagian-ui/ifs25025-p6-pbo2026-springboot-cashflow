@@ -31,6 +31,7 @@ public class RegisterView extends VerticalLayout implements BeforeEnterObserver 
         this.authSession = authSession;
 
         setSizeFull();
+        getElement().setAttribute("role", "main");
         setAlignItems(Alignment.CENTER);
         setJustifyContentMode(JustifyContentMode.CENTER);
 
