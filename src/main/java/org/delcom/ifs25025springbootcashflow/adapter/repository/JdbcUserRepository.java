@@ -71,10 +71,7 @@ public class JdbcUserRepository implements IUserRepository {
         }, keyHolder);
 
         Number generatedId = findGeneratedId(keyHolder);
-        if (generatedId == null) {
-            throw new IllegalStateException("Database tidak mengembalikan ID pengguna");
-        }
-
+      
         return new User(
                 generatedId.intValue(),
                 user.getUsername(),

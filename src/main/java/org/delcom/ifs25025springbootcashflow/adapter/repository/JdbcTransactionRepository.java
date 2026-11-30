@@ -75,10 +75,7 @@ public class JdbcTransactionRepository implements ITransactionRepository {
         }, keyHolder);
 
         Number generatedId = findGeneratedId(keyHolder);
-        if (generatedId == null) {
-            throw new IllegalStateException("Database tidak mengembalikan ID transaksi");
-        }
-
+        
         return new Transaction(
                 generatedId.intValue(),
                 transaction.getUserId(),
