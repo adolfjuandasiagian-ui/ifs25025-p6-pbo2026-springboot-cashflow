@@ -26,5 +26,7 @@ public class Ifs25025P6Pbo2026SpringbootCashflowApplication
     @Override
     public void configurePage(AppShellSettings settings) {
         settings.setPageTitle("Cashflow");
+        // Favicon kosong: mencegah request /favicon.ico yang 404
+        settings.addLink("icon", "data:,");
     }
 }
