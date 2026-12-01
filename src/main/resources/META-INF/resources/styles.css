@@ -1,3 +1,4 @@
+/* ===== Aturan dasar modul (jangan dihapus) ===== */
 button, a, [role="tab"], [role="menuitem"], .cursor-pointer {
     cursor: pointer;
 }
@@ -19,4 +20,104 @@ vaadin-dialog-overlay::part(footer) {
 
 vaadin-connection-indicator {
   display: none !important;
+}
+
+/* ===== Tampilan umum ===== */
+body {
+    background: #F1F5F9;
+}
+
+vaadin-app-layout h2,
+vaadin-app-layout h3 {
+    color: #1E3A8A;
+}
+
+/* ===== Navbar ===== */
+vaadin-app-layout::part(navbar) {
+    background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
+    box-shadow: 0 2px 8px rgba(30, 58, 138, 0.35);
+}
+
+.app-header {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+.app-brand {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #FFFFFF;
+}
+
+.nav-menu {
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #FFFFFF;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-link vaadin-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.nav-link[highlight] {
+    background-color: #FFFFFF;
+    color: #1E3A8A;
+    font-weight: 600;
+}
+
+vaadin-app-layout vaadin-button.logout-button {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 999px;
+}
+
+vaadin-app-layout vaadin-button.logout-button:hover {
+    background-color: #FFFFFF;
+    color: #1E3A8A;
+}
+
+/* ===== Tombol dan tabel ===== */
+vaadin-app-layout vaadin-button {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: transform 0.1s ease;
+}
+
+vaadin-app-layout vaadin-button:hover {
+    transform: translateY(-1px);
+}
+
+vaadin-grid {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+vaadin-grid::part(header-cell) {
+    background: #EFF6FF;
+    color: #1E3A8A;
+    font-weight: 600;
 }
