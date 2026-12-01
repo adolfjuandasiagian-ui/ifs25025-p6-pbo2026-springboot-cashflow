@@ -121,3 +121,81 @@ vaadin-grid::part(header-cell) {
     color: #1E3A8A;
     font-weight: 600;
 }
+
+/* ===== Halaman Login dan Register ===== */
+.auth-view {
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 55%, #0EA5E9 100%);
+    box-sizing: border-box;
+    padding: 16px;
+}
+
+.auth-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+    padding: 32px 28px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+}
+
+.auth-logo {
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.auth-logo vaadin-icon {
+    width: 32px;
+    height: 32px;
+}
+
+.auth-title {
+    margin: 0;
+    text-align: center;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #1E3A8A;
+}
+
+.auth-subtitle {
+    margin: 0 0 8px 0;
+    text-align: center;
+    color: #475569;
+}
+
+.auth-button {
+    margin-top: 8px;
+    background-color: #2563EB;
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.auth-button:hover {
+    background-color: #1D4ED8;
+    transform: translateY(-1px);
+}
+
+.auth-link {
+    align-self: center;
+    margin-top: 4px;
+    color: #1D4ED8;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
